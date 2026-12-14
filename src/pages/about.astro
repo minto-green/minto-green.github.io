@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About · minto-green" description="Electronics engineering background, hardware/software stack, and contact links.">
+  <div class="article-header">
+    <p class="eyebrow">About</p>
+    <h1>Electronics Engineering, Embedded Systems & Linux Tooling</h1>
+    <p class="card-summary">
+      Building end-to-end systems—from KiCad schematics and microcontroller firmware to computer vision pipelines and native desktop utilities.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>Focus Areas</h2>
+    <ul>
+      <li><strong>Embedded & Hardware:</strong> ESP32 / ESP32-S3 firmware, I²C/SPI/UART sensor interfacing, Hall-effect & particulate instrumentation, KiCad schematic capture & PCB layout.</li>
+      <li><strong>Robotics & Vision:</strong> OpenCV, ArUco marker homography, YOLO inference, closed-loop state machines, and Wi-Fi G-code motion control.</li>
+      <li><strong>Systems &amp; Desktop:</strong> Rust (<code>eframe</code>/<code>egui</code>, <code>windows-rs</code>), C (<code>/dev/uinput</code>, <code>timerfd</code>), QML/Quickshell, Python, and Arch Linux system automation.</li>
+    </ul>
+
+    <h2>How This Site Is Maintained</h2>
+    <p>
+      Every project card and blog post lives as a plain Markdown file under <code>src/content/projects/</code> and <code>src/content/blog/</code>, built with Astro and deployed automatically to GitHub Pages on push.
+    </p>
+
+    <h2>Links</h2>
+    <ul>
+      <li>GitHub: <a href="https://github.com/minto-green" target="_blank" rel="noopener noreferrer">github.com/minto-green</a></li>
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const engineering = allProjects.filter((p) => p.data.category === 'engineering');
+const sideProjects = allProjects.filter((p) => p.data.category === 'side-project');
+---
+
+<BaseLayout title="Projects · minto-green" description="Engineering builds, PCB designs, robotics, and software side projects.">
+  <div class="article-header">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Projects</h1>
+    <p class="card-summary">
+      Hardware, embedded systems, and computer vision builds alongside Linux/Rust tools.
+    </p>
+  </div>
+
+  <div class="filter-row" role="group" aria-label="Filter projects">
+    <button class="filter-btn is-active" type="button" data-filter="all">All ({allProjects.length})</button>
+    <button class="filter-btn" type="button" data-filter="engineering">Engineering ({engineering.length})</button>
+    <button class="filter-btn" type="button" data-filter="side-project">Side Projects ({sideProjects.length})</button>
+  </div>
+
+  <section class="section" data-section="engineering">
+    <div class="section-header">
+      <h2>Engineering Projects</h2>
+    </div>
+    <div class="grid-2">
+      {engineering.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="side-projects" data-section="side-project">
+    <div class="section-header">
+      <h2>Side Projects</h2>
+    </div>
+    <div class="grid-2">
+      {sideProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const sections = document.querySelectorAll('[data-section]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          sections.forEach((sec) => {
+            const kind = sec.getAttribute('data-section');
+            sec.style.display = filter === 'all' || filter === kind ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

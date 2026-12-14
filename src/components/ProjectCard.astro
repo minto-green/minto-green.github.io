@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, category, year, tags, cover, coverAlt, github } = project.data;
+const categoryLabel = category === 'engineering' ? 'Engineering' : 'Side Project';
+---
+
+<article class="card" data-category={category}>
+  {cover && (
+    <a href={`/projects/${project.id}/`}>
+      <img class="card-cover" src={cover} alt={coverAlt ?? title} loading="lazy" />
+    </a>
+  )}
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="badge">{categoryLabel}</span>
+      <span>{year}</span>
+    </div>
+    <h3 class="card-title">
+      <a href={`/projects/${project.id}/`}>{title}</a>
+    </h3>
+    <p class="card-summary">{summary}</p>
+    <div class="tags">
+      {tags.slice(0, 4).map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+    <div class="card-links">
+      <a href={`/projects/${project.id}/`}>Read details →</a>
+      {github && (
+        <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      )}
+    </div>
+  </div>
+</article>

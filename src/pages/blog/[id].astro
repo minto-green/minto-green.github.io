@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, summary, publishedAt, tags, projectSlug, cover, coverAlt, readingTime } = post.data;
+
+const dateLabel = publishedAt.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={`${title} · minto-green`} description={summary}>
+  <a class="back-link" href="/blog/">← Back to Blog</a>
+
+  <article>
+    <header class="article-header">
+      <div class="card-meta">
+        <span>{dateLabel}</span>
+        <span>{readingTime}</span>
+      </div>
+      <h1>{title}</h1>
+      <p class="card-summary">{summary}</p>
+      <div class="tags" style="margin-top: 0.9rem;">
+        {tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+      {projectSlug && (
+        <div class="hero-actions" style="margin-top: 1rem;">
+          <a class="btn" href={`/projects/${projectSlug}/`}>View Project Page →</a>
+        </div>
+      )}
+    </header>
+
+    {cover && (
+      <img class="article-cover" src={cover} alt={coverAlt ?? title} />
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

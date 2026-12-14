@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+---
+
+<BaseLayout title="Blog · minto-green" description="Short engineering write-ups and side-project build notes.">
+  <div class="article-header">
+    <p class="eyebrow">Build Log</p>
+    <h1>Blog & Technical Notes</h1>
+    <p class="card-summary">
+      Short engineering write-ups on design trade-offs, hardware calibration, and systems programming.
+    </p>
+  </div>
+
+  <div class="post-list">
+    {posts.map((post) => (
+      <article class="post-row">
+        <div class="post-row-top">
+          <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+          <span class="post-date">{formatDate(post.data.publishedAt)} · {post.data.readingTime}</span>
+        </div>
+        <p class="card-summary">{post.data.summary}</p>
+        <div class="tags">
+          {post.data.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
