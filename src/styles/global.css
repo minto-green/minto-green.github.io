@@ -99,26 +99,45 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  height: 60px;
+  gap: 0.75rem;
+  height: 58px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   color: var(--ink);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   letter-spacing: -0.01em;
+  flex-shrink: 0;
 }
 
-.brand-dot {
-  width: 9px;
-  height: 9px;
+.brand-badge {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-badge-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--mint);
-  box-shadow: 0 0 0 3px var(--mint-soft);
+  border: 2px solid var(--bg);
 }
 
 .brand:hover {
@@ -129,13 +148,14 @@ img {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .nav-links a {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .nav-links a[aria-current="page"],
@@ -147,18 +167,36 @@ img {
 .theme-toggle {
   appearance: none;
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--surface);
   color: var(--muted);
-  border-radius: 6px;
-  padding: 0.28rem 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
-  color: var(--ink);
-  border-color: var(--subtle);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .brand-text {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 0.78rem;
+  }
+
+  .nav-links a {
+    font-size: 0.84rem;
+  }
 }
 
 main {
@@ -172,15 +210,28 @@ main {
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--mint-soft);
-  padding: 0.2rem 0.58rem;
-  border-radius: 999px;
-  margin: 0 0 0.75rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 8px;
+  margin: 0 0 0.85rem;
+  line-height: 1.4;
+}
+
+.eyebrow-handle {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.eyebrow-detail {
+  color: var(--muted);
 }
 
 .hero h1 {
