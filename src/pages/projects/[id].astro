@@ -25,7 +25,9 @@ const { title, summary, category, year, stack, cover, coverAlt, github, status }
   <article>
     <header class="article-header">
       <div class="card-meta">
-        <span class="badge">{category === 'engineering' ? 'Engineering Project' : 'Side Project'}</span>
+        <span class={`badge ${category === 'engineering' ? 'badge-engineering' : 'badge-side'}`}>
+          {category === 'engineering' ? 'Hardware / Robotics' : 'Software / Linux'}
+        </span>
         <span>{year} · {status}</span>
       </div>
       <h1>{title}</h1>

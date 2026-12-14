@@ -2,31 +2,59 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About · minto-green" description="Electronics engineering background, hardware/software stack, and contact links.">
+<BaseLayout
+  title="About · Guiandrei Bugahod (minto-green)"
+  description="BS Electronics Engineering (Cum Laude) graduate, Endpoint & Server Support background, embedded/PCB builder, and Linux/Rust developer."
+>
   <div class="article-header">
-    <p class="eyebrow">About</p>
-    <h1>Electronics Engineering, Embedded Systems & Linux Tooling</h1>
+    <p class="eyebrow">Profile · ECE &amp; IT Operations</p>
+    <h1>Guiandrei M. Bugahod</h1>
     <p class="card-summary">
-      Building end-to-end systems—from KiCad schematics and microcontroller firmware to computer vision pipelines and native desktop utilities.
+      BS Electronics Engineering (Cum Laude, GPA 1.39) from the Polytechnic University of the
+      Philippines · DOST Undergraduate Scholar · Bridging hardware instrumentation, robotics, and
+      practical IT systems support.
     </p>
   </div>
 
   <div class="prose">
-    <h2>Focus Areas</h2>
+    <h2>IT &amp; Systems Experience</h2>
     <ul>
-      <li><strong>Embedded & Hardware:</strong> ESP32 / ESP32-S3 firmware, I²C/SPI/UART sensor interfacing, Hall-effect & particulate instrumentation, KiCad schematic capture & PCB layout.</li>
-      <li><strong>Robotics & Vision:</strong> OpenCV, ArUco marker homography, YOLO inference, closed-loop state machines, and Wi-Fi G-code motion control.</li>
-      <li><strong>Systems &amp; Desktop:</strong> Rust (<code>eframe</code>/<code>egui</code>, <code>windows-rs</code>), C (<code>/dev/uinput</code>, <code>timerfd</code>), QML/Quickshell, Python, and Arch Linux system automation.</li>
+      <li>
+        <strong>Endpoint &amp; Server Support Intern — Land Bank of the Philippines:</strong>
+        Provided technical support for internal users, handled ITSM ticket logging and root-cause
+        diagnostics aligned with <strong>ISO/IEC 20000-1</strong>, and maintained SLA compliance across
+        hardware, OS, and network issues.
+      </li>
+      <li>
+        <strong>Networking &amp; OS Environments:</strong> Windows 10/11 and Arch/CachyOS Linux
+        administration, TCP/IP, DNS, DHCP, LAN/WAN, VPN, Wi-Fi troubleshooting, systemd service
+        management, and UEFI Secure Boot + Limine setup.
+      </li>
     </ul>
 
-    <h2>How This Site Is Maintained</h2>
-    <p>
-      Every project card and blog post lives as a plain Markdown file under <code>src/content/projects/</code> and <code>src/content/blog/</code>, built with Astro and deployed automatically to GitHub Pages on push.
-    </p>
+    <h2>Electronics Engineering &amp; Software Stack</h2>
+    <ul>
+      <li>
+        <strong>Embedded &amp; PCB Hardware:</strong> KiCad schematic capture &amp; 2/4-layer PCB
+        layout, Gerber/BOM preparation, ESP32 / ESP32-S3 firmware (PlatformIO &amp; Arduino C++),
+        I²C/SPI/UART sensor interfacing (ADS1115, AH49H, SSD1306).
+      </li>
+      <li>
+        <strong>Robotics &amp; Computer Vision:</strong> YOLOv11s inference, OpenCV ArUco
+        homography, time-stable pick-verification state machines, Wi-Fi G-code control, and
+        whitelist-validated LLM command parsing.
+      </li>
+      <li>
+        <strong>Desktop &amp; Systems Tooling:</strong> Rust (<code>eframe</code>/<code>egui</code>,
+        <code>windows-rs</code>), C (<code>/dev/uinput</code>, <code>timerfd</code>), QML/Quickshell,
+        Python, and Bash automation.
+      </li>
+    </ul>
 
     <h2>Links</h2>
     <ul>
       <li>GitHub: <a href="https://github.com/minto-green" target="_blank" rel="noopener noreferrer">github.com/minto-green</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/guiandreimb" target="_blank" rel="noopener noreferrer">linkedin.com/in/guiandreimb</a></li>
     </ul>
   </div>
 </BaseLayout>

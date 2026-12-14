@@ -7,7 +7,7 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, summary, category, year, tags, cover, coverAlt, github } = project.data;
-const categoryLabel = category === 'engineering' ? 'Engineering' : 'Side Project';
+const isEngineering = category === 'engineering';
 ---
 
 <article class="card" data-category={category}>
@@ -18,7 +18,9 @@ const categoryLabel = category === 'engineering' ? 'Engineering' : 'Side Project
   )}
   <div class="card-body">
     <div class="card-meta">
-      <span class="badge">{categoryLabel}</span>
+      <span class={`badge ${isEngineering ? 'badge-engineering' : 'badge-side'}`}>
+        {isEngineering ? 'Hardware / Robotics' : 'Software / Linux'}
+      </span>
       <span>{year}</span>
     </div>
     <h3 class="card-title">
@@ -31,9 +33,9 @@ const categoryLabel = category === 'engineering' ? 'Engineering' : 'Side Project
       ))}
     </div>
     <div class="card-links">
-      <a href={`/projects/${project.id}/`}>Read details →</a>
+      <a href={`/projects/${project.id}/`}>Case study →</a>
       {github && (
-        <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href={github} target="_blank" rel="noopener noreferrer">Repo ↗</a>
       )}
     </div>
   </div>

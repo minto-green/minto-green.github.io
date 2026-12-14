@@ -5,35 +5,105 @@ import ProjectCard from '../components/ProjectCard.astro';
 
 const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const engineeringProjects = allProjects.filter((p) => p.data.category === 'engineering');
-const sideProjects = allProjects.filter((p) => p.data.category === 'side-project').slice(0, 2);
+const sideProjects = allProjects.filter((p) => p.data.category === 'side-project');
 
 const recentPosts = (await getCollection('blog'))
-  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
-  .slice(0, 3);
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 
 function formatDate(date: Date) {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
+
+const fieldLessons = [
+  {
+    badge: 'Instrumentation',
+    title: 'Bypass internal MCU ADCs when 1 mV shifts your reading by 4.3 Gauss',
+    problem:
+      'An AH49H Hall sensor spans 1.0–2.4 V (±3000 G). Fighting ESP32 internal 12-bit ADC noise corrupts low-field accuracy—and hardcoded offsets drift across boards.',
+    fix:
+      'Sample through an external 16-bit ADS1115 (0.125 mV/bit), gate boot calibration on <1 mV peak-to-peak ripple over 10 samples, and debounce LED indicators with a 2.5 mV hysteresis band.',
+    command: 'git clone https://github.com/minto-green/portable-digital-gaussmeter.git',
+    link: '/blog/calibrating-diy-gaussmeter-ads1115/',
+  },
+  {
+    badge: 'Robotics & Vision',
+    title: 'Never trust "motion done" from a stepper arm—verify removal visually',
+    problem:
+      'Open-loop G-code completion does not mean the gripper actually grabbed the object, and hardcoded camera coordinates break the moment a tripod gets bumped.',
+    fix:
+      'Project the 2×2 platform via four ArUco corner markers, require 1.0 s stable detection before issuing one HTTP order, and re-scan for 2.5 s after parking to verify physical removal.',
+    command: 'git clone https://github.com/minto-green/apples-oranges-sorter.git',
+    link: '/blog/building-closed-loop-vision-sorter/',
+  },
+  {
+    badge: 'Linux & Systems',
+    title: 'Fail closed on synthetic input and keep OS overrides out of /usr/share',
+    problem:
+      'Desktop automation and custom system hooks break silently on updates or become unsafe if input keeps firing after a session locks.',
+    fix:
+      'Enforce fail-closed session-lock checks in the C uinput helper (no replay on unlock), persist state atomically with O_NOFOLLOW, and isolate overrides under /usr/local with clean uninstall scripts.',
+    command: 'git clone https://github.com/minto-green/timeutil.git',
+    link: '/projects/timeutil/',
+  },
+  {
+    badge: 'Cross-Platform Tooling',
+    title: 'Keep core timer semantics identical across Linux QML and Windows Rust',
+    problem:
+      'Studying across dual-boot or mixed workstations usually means losing streaks, DND habits, and overlays between OSes.',
+    fix:
+      'Implemented the same Timed (up to 12h) and Freedom (∞) timer across Quickshell/QML on Linux and pure Rust (egui + windows-rs) on Windows 10/11 with registry DND and atomic JSON logs.',
+    command: 'git clone https://github.com/minto-green/sphyr-pomodoro-win.git',
+    link: '/blog/porting-pomodoro-from-qml-to-rust/',
+  },
+];
 ---
 
-<BaseLayout title="minto-green · Engineering Portfolio & Build Notes">
+<BaseLayout title="Guiandrei Bugahod (minto-green) · Electronics Engineering & IT Field Manual">
   <section class="hero">
-    <p class="eyebrow">Electronics Engineering · Embedded · Robotics · Linux</p>
-    <h1>Building hardware, computer vision pipelines, and fast desktop tools.</h1>
+    <p class="eyebrow">BS Electronics Engineering (Cum Laude) · Embedded, Robotics &amp; IT Systems</p>
+    <h1>Hardware on the bench, deterministic software on the host.</h1>
     <p class="hero-lead">
-      Portfolio and engineering log of PCB designs, closed-loop robotic systems, and open-source
-      Linux/Rust side projects.
+      Field manual and engineering portfolio of <strong>Guiandrei M. Bugahod</strong>—documenting custom
+      KiCad PCBs, ESP32/ESP32-S3 firmware, closed-loop vision robotics, ITSM endpoint operations, and
+      Linux/Rust utilities.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/projects/">Explore Projects</a>
-      <a class="btn" href="/blog/">Read Build Notes</a>
+      <a class="btn btn-primary" href="/projects/">Browse All Systems</a>
+      <a class="btn" href="/about/">Engineering &amp; IT Profile</a>
       <a class="btn" href="https://github.com/minto-green" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/guiandreimb" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+
+    <div class="ledger-grid" aria-label="Engineering specification ledger">
+      <div class="ledger-cell">
+        <div class="ledger-value">±3000 G</div>
+        <div class="ledger-label">Gaussmeter PCB</div>
+        <div class="ledger-note">AH49H + 16-bit ADS1115 + OLED</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-value">5-DOF</div>
+        <div class="ledger-label">Vision Fruit Sorter</div>
+        <div class="ledger-note">YOLOv11s + ArUco + ESP32-S3</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-value">ISO 20000-1</div>
+        <div class="ledger-label">ITSM &amp; Endpoint Ops</div>
+        <div class="ledger-note">LBP Support Intern · TCP/IP · Windows/Linux</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-value">Rust · C · QML</div>
+        <div class="ledger-label">Systems Tooling</div>
+        <div class="ledger-note">Cross-platform desktop &amp; Wayland utilities</div>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="section-header">
-      <h2>Engineering Projects</h2>
+      <div>
+        <h2>Hardware, PCB &amp; Robotics Systems</h2>
+        <p class="section-subtitle">End-to-end builds from KiCad schematics and fabrication to firmware and vision control.</p>
+      </div>
       <a href="/projects/">all projects →</a>
     </div>
     <div class="grid-2">
@@ -45,8 +115,44 @@ function formatDate(date: Date) {
 
   <section class="section">
     <div class="section-header">
-      <h2>Side Projects</h2>
-      <a href="/projects/#side-projects">more builds →</a>
+      <div>
+        <h2>Engineering Field Notes &amp; Failure-Mode Fixes</h2>
+        <p class="section-subtitle">Hard-won constraints from PCB bring-up, robotics calibration, and OS tooling—with one-click repo clone.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      {fieldLessons.map((item) => (
+        <article class="manual-card">
+          <div class="card-meta">
+            <span class="badge badge-copper">{item.badge}</span>
+            <a href={item.link}>Read note →</a>
+          </div>
+          <h3>{item.title}</h3>
+          <p><strong>Failure mode:</strong> {item.problem}</p>
+          <p><strong>Fix:</strong> {item.fix}</p>
+          <div class="snippet-box">
+            <code>{item.command}</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy={item.command}
+              data-copy-msg="Copied git clone command"
+            >
+              Copy
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h2>IT Infrastructure, Linux &amp; Cross-Platform Side Projects</h2>
+        <p class="section-subtitle">Desktop utilities, systemd power/splash integrations, and endpoint workflows.</p>
+      </div>
+      <a href="/projects/#side-projects">view side projects →</a>
     </div>
     <div class="grid-2">
       {sideProjects.map((project) => (
@@ -57,8 +163,11 @@ function formatDate(date: Date) {
 
   <section class="section">
     <div class="section-header">
-      <h2>Recent Build Notes</h2>
-      <a href="/blog/">all posts →</a>
+      <div>
+        <h2>Recent Build Logs</h2>
+        <p class="section-subtitle">Short technical write-ups tied directly to real hardware and code commits.</p>
+      </div>
+      <a href="/blog/">all notes →</a>
     </div>
     <div class="post-list">
       {recentPosts.map((post) => (

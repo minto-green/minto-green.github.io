@@ -9,14 +9,14 @@ interface Props {
 
 const {
   title,
-  description = 'Engineering portfolio, hardware/robotics builds, Linux utilities, and technical build notes.',
+  description = 'Guiandrei Bugahod (minto-green) — Electronics Engineering & IT Field Manual: PCB hardware, ESP32 robotics, computer vision, and Linux/Rust tooling.',
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const navItems = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Field Manual' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/blog/', label: 'Notes' },
   { href: '/about/', label: 'About' },
 ];
 ---
@@ -41,8 +41,8 @@ const navItems = [
     <header class="site-header">
       <div class="container nav-bar">
         <a class="brand" href="/">
-          <span class="brand-dot" aria-hidden="true"></span>
           <span>minto-green</span>
+          <span class="brand-mark">ECE · IT</span>
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
           {navItems.map((item) => {
@@ -66,11 +66,61 @@ const navItems = [
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Built with Astro · Hosted on GitHub Pages</span>
-        <span>
-          <a href="https://github.com/minto-green" target="_blank" rel="noopener noreferrer">github.com/minto-green</a>
+        <span class="font-mono-code">GUIANDREI M. BUGAHOD · ECE &amp; IT SYSTEMS FIELD MANUAL</span>
+        <span class="font-mono-code">
+          <a href="https://github.com/minto-green" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          {' · '}
+          <a href="https://www.linkedin.com/in/guiandreimb" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </span>
       </div>
     </footer>
+
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+      <span class="copy-toast-dot" aria-hidden="true"></span>
+      <span id="copy-toast-text">Copied to clipboard</span>
+    </div>
+
+    <script is:inline>
+      (() => {
+        let timer = null;
+        const toast = document.getElementById('copy-toast');
+        const toastText = document.getElementById('copy-toast-text');
+
+        function showToast(msg) {
+          if (!toast || !toastText) return;
+          toastText.textContent = msg || 'Copied to clipboard';
+          toast.classList.add('is-visible');
+          clearTimeout(timer);
+          timer = setTimeout(() => toast.classList.remove('is-visible'), 1700);
+        }
+
+        document.addEventListener('click', async (event) => {
+          const btn = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
+          if (!btn) return;
+          const payload = btn.getAttribute('data-copy');
+          if (!payload) return;
+
+          try {
+            await navigator.clipboard.writeText(payload);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = payload;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+
+          const orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          showToast(btn.getAttribute('data-copy-msg') || 'Copied snippet');
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1500);
+        });
+      })();
+    </script>
   </body>
 </html>
