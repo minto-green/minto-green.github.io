@@ -40,13 +40,7 @@ const navItems = [
   <body>
     <header class="site-header">
       <div class="container nav-bar">
-        <a class="brand" href="/" aria-label="minto-green home">
-          <span class="brand-badge" aria-hidden="true">
-            M
-            <span class="brand-badge-dot"></span>
-          </span>
-          <span class="brand-text">minto-green</span>
-        </a>
+        <a class="brand" href="/">minto-green</a>
         <nav class="nav-links" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
